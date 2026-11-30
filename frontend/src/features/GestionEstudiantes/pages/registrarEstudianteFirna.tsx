@@ -215,30 +215,51 @@ export function TermsAndSignaturePage() {
             </p>
           </div>
           <div className="h-56 overflow-y-auto rounded-lg border border-border bg-slate-50 p-4 text-sm leading-relaxed text-muted">
-            <h3 className="font-semibold text-heading">
-              1. Tratamiento de datos personales
+            
+            
+             <h3 className="mt-4 font-semibold text-heading">
+              1. Compromiso de Pago o Condiciones Económicas.
             </h3>
             <p className="mt-1">
-              Al continuar, el estudiante y/o su acudiente declaran conocer que
-              los datos suministrados se utilizarán para gestionar el proceso
-              académico y las comunicaciones relacionadas con la institución,
-              de acuerdo con la política institucional de tratamiento de datos.
+              Asumo el compromiso a cancelar el valor total del curso  o en su defecto las cuotas menusales conforme correspondan y con previo acuerdo de manera oportuna la primera semana de cada mes.
             </p>
-            <h3 className="mt-4 font-semibold text-heading">
+             <h3 className="mt-4 font-semibold text-heading">
               2. Veracidad de la información
             </h3>
             <p className="mt-1">
-              La persona responsable declara que la información y los
-              documentos entregados para el registro son correctos y están
-              actualizados.
+              Manifiesto que los datos diligenciados en el presente formulario corresponen a información completa y veraz.
             </p>
-            <h3 className="mt-4 font-semibold text-heading">
-              3. Compromisos institucionales
+             <h3 className="mt-4 font-semibold text-heading">
+              3. Compromiso institucional del acudiente (Estudiante menor de edad)
             </h3>
             <p className="mt-1">
-              El estudiante y su acudiente se comprometen a conocer y respetar
-              el manual de convivencia y las normas institucionales aplicables.
+            Me comprometo a hacer  el acompañamiento como acudiente responsable respecto a la asistencia y cumplimiento a cabalidad
+            de las actividades académicas del menor a mi cargo, programadas por Anglosapiens Academia de Idiomas, teniendo en cuenta que de esto depende el éxito del proceso bilingüe del menor.
             </p>
+            <h3 className="mt-4 font-semibold text-heading">
+              4. Compromiso institucional del estudiante (Mayor de edad)
+            </h3>
+            <p className="mt-1">
+            Me comprometo a asistir de forma regular y cumplir a cabalidad con las actividades académicas programadas por Anglosapiens Academia de Idiomas,
+            teniendo en cuenta que de esto depende el éxito de mi proceso  bilingüe.
+            </p>
+            <h3 className="mt-4 font-semibold text-heading">
+              5. Calendario Académico y Jornadas de Receso
+            </h3>
+            <p className="mt-1">
+            Comprendo que las actividades académicas planeadas por parte de Anglosapiens Academica, se rigen por el calendario escolar aprobado por la Secretaría de Educación Departamental 2027 teniendo en cuenta los días festivos nacionales y recesos académicos.
+            </p>
+            <h3 className="mt-4 font-semibold text-heading">
+              6. Tratamiento de datos personales
+            </h3>
+            <p className="mt-1">
+              Teniendo en cuenta lo dispuesto en la Ley 1581 de 2012 "Por el cual se dictan disposiciones generales para la protección de datos personales" y de conformidad con lo señalado en el Decreto 1377 de 2013, con a firma de este documento autorizo de manera voluntaria, previa, explícita, infromada e inequívoca a Anglosapiens Academia para tratar mis datos personales de acuerdo con su Politica de Tratamiento de Datos Personales para los fines relacionados con su obgeto y en especial para fines legales, contractuales y misionales.
+            </p>
+
+
+            
+            
+
           </div>
 
           <label className="flex items-start gap-3 rounded-lg border border-border bg-slate-50 p-4 text-sm text-heading">
@@ -265,8 +286,7 @@ export function TermsAndSignaturePage() {
             Autorización de fotografías y videos
           </legend>
           <p className="text-sm text-muted">
-            Indica si autorizas el uso de imágenes o videos del estudiante para
-            actividades y comunicaciones institucionales.
+            Indica si autorizas a Anglosapiens Academia para filmar y forografiar al estudiante en las diferentes actividades académicas a lo largo del curso escolar.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             {(
