@@ -283,7 +283,12 @@ export const obtenerGrupos = async (
   roles: string[] = [],
 ): Promise<GrupoConHorarios[]> => {
   const condiciones = [isNull(grupos.deletedAt)];
-  if (usuarioId && !roles.some((rol) => ["SUPER_ADMIN", "COORD_ACADEMICO"].includes(rol))) {
+  if (
+    usuarioId &&
+    !roles.some((rol) =>
+      ["SUPER_ADMIN", "COORD_ACADEMICO", "COORD_ADMINISTRATIVO"].includes(rol),
+    )
+  ) {
     const [docente] = await db
       .select({ id: docentes.id })
       .from(docentes)

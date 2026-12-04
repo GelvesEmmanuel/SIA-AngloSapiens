@@ -143,6 +143,7 @@ export const vincularDocenteAUsuarioExistente = async (
     correo?: string | null;
     formacionAcademica?: string | null;
     experienciaLaboral?: string | null;
+    fechaVinculacion?: string | null;
     reportaDiscapacidad: boolean;
   },
   usuarioAdminId: string,
@@ -194,6 +195,7 @@ export const vincularDocenteAUsuarioExistente = async (
         correo: datos.correo ?? null,
         formacionAcademica: datos.formacionAcademica ?? null,
         experienciaLaboral: datos.experienciaLaboral ?? null,
+        fechaVinculacion: datos.fechaVinculacion ?? null,
         reportaDiscapacidad: datos.reportaDiscapacidad,
       })
       .returning();

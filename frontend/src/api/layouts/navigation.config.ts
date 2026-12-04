@@ -36,6 +36,7 @@ const PERFIL_ROLES: UserRole[] = [
   "COORD_ACADEMICO",
   "COORD_ADMINISTRATIVO",
   "DOCENTE",
+  "ESTUDIANTE",
 ];
 /*
 const ACADEMIC_ROLES: UserRole[] = [
@@ -118,7 +119,6 @@ export const navigationConfig: NavigationSection[] = [
         allowedRoles: [
           "SUPER_ADMIN",
           "COORD_ACADEMICO",
-          "COORD_ADMINISTRATIVO",
         ],
       },
       {
@@ -144,25 +144,21 @@ export const navigationConfig: NavigationSection[] = [
       },
       {
         label: "Asistencias",
-        path: "/asistencias",
+        path: "/gestion-academica/asistencias",
         icon: "CalendarCheck",
-        allowedRoles: [
-          "SUPER_ADMIN",
-          "COORD_ACADEMICO",
-          "DOCENTE",
-          "ESTUDIANTE",
-        ],
+        allowedRoles: ["DOCENTE"],
       },
       {
         label: "Calificaciones",
-        path: "/calificaciones",
+        path: "/gestion-academica/notas",
         icon: "ChartNoAxesColumn",
-        allowedRoles: [
-          "SUPER_ADMIN",
-          "COORD_ACADEMICO",
-          "DOCENTE",
-          "ESTUDIANTE",
-        ],
+        allowedRoles: ["DOCENTE"],
+      },
+      {
+        label: "Mis calificaciones",
+        path: "/gestion-academica/calificaciones",
+        icon: "ChartNoAxesColumn",
+        allowedRoles: ["ESTUDIANTE"],
       },
       {
         label: "Historial académico",

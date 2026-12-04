@@ -20,7 +20,12 @@ router.get(
 );
 router.get(
   "/listar",
-  autorizarRoles("SUPER_ADMIN", "COORD_ACADEMICO", "DOCENTE"),
+  autorizarRoles(
+    "SUPER_ADMIN",
+    "COORD_ACADEMICO",
+    "COORD_ADMINISTRATIVO",
+    "DOCENTE",
+  ),
   listarGruposController,
 );
 router.get(

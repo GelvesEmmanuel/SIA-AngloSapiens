@@ -10,13 +10,14 @@ import {
 import { autorizarRoles, verificarToken } from "../middlewares/auth.midleware.js";
 
 const router = Router();
-const autorizado = autorizarRoles(
-  "SUPER_ADMIN",
-  "COORD_ACADEMICO",
-);
 
-router.use(verificarToken, autorizado);
-router.get("/listar", listarCursosController);
+router.use(verificarToken);
+router.get(
+  "/listar",
+  autorizarRoles("SUPER_ADMIN", "COORD_ACADEMICO", "COORD_ADMINISTRATIVO"),
+  listarCursosController,
+);
+router.use(autorizarRoles("SUPER_ADMIN", "COORD_ACADEMICO"));
 router.get("/listar/:id", obtenerCursoPorIdController);
 router.post("/registrar", registrarCursoController);
 router.patch("/actualizar/:id", actualizarCursoController);
