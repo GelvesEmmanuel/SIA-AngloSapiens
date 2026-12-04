@@ -69,7 +69,7 @@ export default function LoginPage() {
     <main className="grid min-h-[100dvh] overflow-x-hidden bg-white lg:h-[100dvh] lg:min-h-0 lg:grid-cols-2 lg:overflow-hidden">
 
       {/* Panel institucional */}
-      <section className="relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-navy px-8 py-7 text-white sm:px-10 lg:min-h-0 lg:px-12 lg:py-9">
+      <section className="login-brand-panel relative flex min-h-[220px] flex-col justify-between overflow-hidden bg-navy px-8 py-7 text-white sm:px-10 lg:min-h-0 lg:px-12 lg:py-9">
 
   {/* Elementos decorativos */}
   <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border border-white/10" />
@@ -79,7 +79,7 @@ export default function LoginPage() {
   {/* Contenido principal */}
   <div className="relative z-10">
 
-    <div className="mb-12 flex items-center gap-3 lg:mb-20">
+    <div className="login-brand-lockup mb-12 flex items-center gap-3 lg:mb-20">
       <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white text-xl font-extrabold text-navy">
         A
       </div>
@@ -113,7 +113,7 @@ export default function LoginPage() {
       Sistema de gestión académica
     </p>
 
-    <h1 className="max-w-xl text-4xl font-extraboldv  leading-tight sm:text-5xl xl:text-6xl">
+    <h1 className="login-brand-title max-w-xl text-4xl font-extrabold leading-tight sm:text-5xl xl:text-6xl">
       Tu aprendizaje,
       <span className="block text-white/70">
         nuestra prioridad.
@@ -129,7 +129,7 @@ export default function LoginPage() {
   </div>
 
   {/* Footer institucional y autoría */}
-  <footer className="relative z-10 mt-12">
+  <footer className="login-brand-footer relative z-10 mt-12">
 
     <div className="mb-5 h-1 w-16 rounded-full bg-red" />
 
@@ -161,7 +161,7 @@ export default function LoginPage() {
 </section>
 
       {/* Panel de acceso */}
-      <section className="flex items-center justify-center px-6 py-8 sm:px-10 lg:px-12 lg:py-6">
+      <section className="login-access-panel flex items-center justify-center px-6 py-8 sm:px-10 lg:px-12 lg:py-6">
         <div className="w-full max-w-sm">
 
           <div className="mb-10">

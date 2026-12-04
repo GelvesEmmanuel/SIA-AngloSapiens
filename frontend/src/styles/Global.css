@@ -318,3 +318,32 @@
     font-size: 1.7rem;
   }
 }
+
+@media (min-width: 64rem) {
+  html {
+    font-size: 14px;
+  }
+}
+
+@media (min-width: 64rem) and (max-height: 700px) {
+  .login-brand-panel {
+    padding-block: 1.25rem;
+  }
+
+  .login-brand-lockup {
+    margin-bottom: 2rem;
+  }
+
+  .login-brand-title {
+    font-size: clamp(2.5rem, 5.5vh, 3.25rem);
+    line-height: 1.1;
+  }
+
+  .login-brand-footer {
+    margin-top: 1.5rem;
+  }
+
+  .login-access-panel {
+    padding-block: 1rem;
+  }
+}

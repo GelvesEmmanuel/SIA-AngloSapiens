@@ -180,7 +180,9 @@ export const AdminService = {
       roles: roles.map(({ rol }) => rol),
       rolesCoordinador: roles
         .map(({ rol }) => rol)
-        .filter((rol) => rol === "COORD_ACADEMICO" || rol === "COORD_ADMINISTRATIVO"),
+        .filter(
+          (rol) => rol === "COORD_ACADEMICO" || rol === "COORD_ADMINISTRATIVO",
+        ),
     };
   },
 
@@ -234,11 +236,21 @@ export const AdminService = {
       ]);
 
       const perfiles = [
-        ...docente.map((perfil) => ({ ...perfil, diaCumpleanos: Number(perfil.fechaNacimiento.slice(8, 10)) })),
-        ...estudiante.map((perfil) => ({ ...perfil, diaCumpleanos: Number(perfil.fechaNacimiento.slice(8, 10)) })),
+        ...docente.map((perfil) => ({
+          ...perfil,
+          diaCumpleanos: Number(perfil.fechaNacimiento.slice(8, 10)),
+        })),
+        ...estudiante.map((perfil) => ({
+          ...perfil,
+          diaCumpleanos: Number(perfil.fechaNacimiento.slice(8, 10)),
+        })),
         ...coordinador,
       ];
-      const perfilesUnicos = [...new Map(perfiles.map((perfil) => [perfil.usuarioId, perfil])).values()];
+      const perfilesUnicos = [
+        ...new Map(
+          perfiles.map((perfil) => [perfil.usuarioId, perfil]),
+        ).values(),
+      ];
 
       if (perfilesUnicos.length === 0) {
         throw new Error("USUARIO_PROMOCION_NO_ENCONTRADO");
@@ -256,8 +268,12 @@ export const AdminService = {
 
       // Crear datos de coordinador solo cuando la cuenta todavía no tiene ese perfil.
       if (!coordinadorExistente) {
-        const [primerNombre, ...otrosNombres] = perfil.nombre.trim().split(/\s+/);
-        const [primerApellido, ...otrosApellidos] = perfil.apellidos.trim().split(/\s+/);
+        const [primerNombre, ...otrosNombres] = perfil.nombre
+          .trim()
+          .split(/\s+/);
+        const [primerApellido, ...otrosApellidos] = perfil.apellidos
+          .trim()
+          .split(/\s+/);
 
         await tx.insert(coordinadores).values({
           usuarioId: perfil.usuarioId,
@@ -300,7 +316,9 @@ export const AdminService = {
     // obtiene todos los usurios de la base de datos con filtros opcionales por rol y estado
     const conditions = [];
     if (filtros?.rol) {
-      if (!(rolUsuarioEnum.enumValues as readonly string[]).includes(filtros.rol)) {
+      if (
+        !(rolUsuarioEnum.enumValues as readonly string[]).includes(filtros.rol)
+      ) {
         throw new Error("ROL_INVALIDO");
       }
       const rol = filtros.rol as RolUsuario;
@@ -322,12 +340,13 @@ export const AdminService = {
       conditions.push(eq(usuarios.estado, filtros.estado as any));
     }
 
-    // filtros de busqueda global para obtener (nombre, apellidos, documento de identidad o username)
+    // Filtros de búsqueda global por ID, nombre, apellidos, documento de identidad o username.
     if (filtros?.busqueda) {
       const termino = `%${filtros.busqueda}%`;
       conditions.push(
         ilike(
           sql`CONCAT(
+            COALESCE(CAST(${usuarios.usuarioId} AS TEXT), ''), ' ',
             COALESCE(${usuarios.username}, ''), ' ',
             COALESCE(${coordinadores.primerNombre}, ''), ' ',
             COALESCE(${coordinadores.primerApellido}, ''), ' ',
@@ -364,7 +383,9 @@ export const AdminService = {
       .leftJoin(docentes, eq(usuarios.usuarioId, docentes.usuarioId))
       .leftJoin(estudiantes, eq(usuarios.usuarioId, estudiantes.usuarioId));
     const usuariosEncontrados =
-      conditions.length > 0 ? await query.where(and(...conditions)) : await query;
+      conditions.length > 0
+        ? await query.where(and(...conditions))
+        : await query;
     const rolesPorUsuario = await obtenerRolesPorUsuarios(
       usuariosEncontrados.map(({ usuarioId }) => usuarioId),
     );
@@ -476,7 +497,7 @@ export const AdminService = {
       .select({
         usuarioId: usuarios.usuarioId,
         username: usuarios.username,
-        documentoIdentidad:sql<string>`COALESCE(${coordinadores.documentoIdentidad}, ${docentes.numeroDocumento}, ${estudiantes.numeroDocumento}, '')`,
+        documentoIdentidad: sql<string>`COALESCE(${coordinadores.documentoIdentidad}, ${docentes.numeroDocumento}, ${estudiantes.numeroDocumento}, '')`,
       })
       .from(usuarios)
       .leftJoin(coordinadores, eq(usuarios.usuarioId, coordinadores.usuarioId))
@@ -485,40 +506,44 @@ export const AdminService = {
       .where(eq(usuarios.usuarioId, usuarioId))
       .limit(1);
 
-      if (!usuario) {
+    if (!usuario) {
       throw new Error("Usuario no encontrado");
-      
-      }
-      if (!usuario.documentoIdentidad) {  
-      throw new Error("No se puede restablecer la contraseña: No se encontró el documento de identidad del usuario.");
-      }
+    }
+    if (!usuario.documentoIdentidad) {
+      throw new Error(
+        "No se puede restablecer la contraseña: No se encontró el documento de identidad del usuario.",
+      );
+    }
 
-      //2 hashear la contraseña temporal con el documento de identidad del usuario
-    const nuevaContrasenaHash = await encriptarPassword(usuario.documentoIdentidad);
+    //2 hashear la contraseña temporal con el documento de identidad del usuario
+    const nuevaContrasenaHash = await encriptarPassword(
+      usuario.documentoIdentidad,
+    );
 
     //3. actualizar en la base de datos con el nuevo hash de contraseña, poner el flag requiereCambioContrasena en true y aumentar el versionToken para invalidar sesiones anteriores
 
     const [usuarioActualizado] = await db
-    .update(usuarios)
-    .set({contrasenaHash: nuevaContrasenaHash, requiereCambioContrasena: true, versionToken: sql`${usuarios.versionToken} + 1`, updatedAt: new Date()})
-    .where(eq(usuarios.usuarioId, usuarioId))
-    .returning({
+      .update(usuarios)
+      .set({
+        contrasenaHash: nuevaContrasenaHash,
+        requiereCambioContrasena: true,
+        versionToken: sql`${usuarios.versionToken} + 1`,
+        updatedAt: new Date(),
+      })
+      .where(eq(usuarios.usuarioId, usuarioId))
+      .returning({
         usuarioId: usuarios.usuarioId,
         username: usuarios.username,
         estado: usuarios.estado,
         requiereCambioContrasena: usuarios.requiereCambioContrasena,
         versionToken: usuarios.versionToken,
         updatedAt: usuarios.updatedAt,
-    });
+      });
 
-
-    return{
+    return {
       succes: true,
       mensaje: `Contraseña restablecida exitosamente para el usuario ${usuario.username}. La nueva contraseña temporal es su número de documento.`,
       usuario: usuarioActualizado,
     };
-  
-    
-    },
-
+  },
 };

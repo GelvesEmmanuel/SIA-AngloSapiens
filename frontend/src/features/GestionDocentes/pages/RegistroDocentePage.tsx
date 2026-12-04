@@ -9,6 +9,7 @@ export function RegistrarDocentePage() {
   const [docenteCreadoExito, setDocenteCreadoExito] = useState<{
     nombre: string;
     numeroDocumento: string;
+    userName?: string; // Puedes incluir el nombre de usuario si lo deseas
   } | null>(null);
   // Control de pasos: 1 = Datos Personales, 2 = Documentos y Archivos
   const [pasoActual, setPasoActual] = useState(1);
@@ -24,6 +25,7 @@ export function RegistrarDocentePage() {
     telefono: "",
     formacionAcademica: "",
     experienciaLaboral: "", 
+     fechaVinculacion: "",
     reportaDiscapacidad: false,
   });
 
@@ -108,6 +110,7 @@ export function RegistrarDocentePage() {
         setDocenteCreadoExito({
           nombre: `${formData.nombre} ${formData.apellidos}`,
           numeroDocumento: formData.numeroDocumento,
+          userName: resultado.data.usernameGenerado,
         });
 
         setTimeout(() => {
@@ -278,6 +281,17 @@ export function RegistrarDocentePage() {
                 rows={3}
               />
             </div>
+            <div className="pt-2">
+              <label className="field-label">Fecha de vinculación</label>
+              <textarea
+                name="fechaVinculacion"
+                value={formData.fechaVinculacion}
+                onChange={handleChangeText}
+                placeholder="Breve descripción de la fecha que se vinculo..."
+                className="form-input"
+                rows={3}
+              />
+            </div>
 
             <div className="flex items-center gap-2 pt-2">
               <input
@@ -392,7 +406,7 @@ export function RegistrarDocentePage() {
             <div className="rounded-lg bg-surface-alt p-4 space-y-2 border border-border">
               <p className="text-xs text-muted uppercase tracking-wider font-semibold">Credenciales de Acceso Provisional:</p>
               <p className="text-sm text-body"><strong>Docente:</strong> {docenteCreadoExito.nombre}</p>
-              <p className="text-sm text-body"><strong>Usuario / Cédula:</strong> {docenteCreadoExito.numeroDocumento}</p>
+              <p className="text-sm text-body"><strong>Usuario / Cédula:</strong> {docenteCreadoExito.userName} / {docenteCreadoExito.numeroDocumento}</p>
               <div className="rounded bg-emerald-50 p-2 border border-emerald-200">
                 <p className="text-xs text-emerald-800 font-medium">
                   🔑 <strong>Contraseña Temporal:</strong> Su número de documento (<span className="font-mono font-bold">{docenteCreadoExito.numeroDocumento}</span>).

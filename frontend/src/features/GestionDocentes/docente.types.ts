@@ -46,6 +46,7 @@ export interface Docente {
 export interface CrearDocenteResponse {
   docenteId: string;
   codigo: string;
+  usernameGenerado: string;
 }
 
 export interface UsuarioDisponibleDocencia {
